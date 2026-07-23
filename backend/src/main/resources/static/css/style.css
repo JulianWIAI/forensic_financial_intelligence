@@ -1,0 +1,389 @@
+/* ============================================================
+   style.css — Executive Anomaly Dashboard
+   Corporate design system: neutral grays, accent blue, alert red/green.
+   Layout: CSS Grid at the page level, Flexbox inside components.
+   ============================================================ */
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --color-brand-primary:   #1e40af;   /* deep corporate blue */
+  --color-brand-accent:    #3b82f6;   /* interactive blue    */
+  --color-brand-light:     #dbeafe;   /* blue tint           */
+
+  /* Semantic status colors */
+  --color-danger-bg:       #fef2f2;
+  --color-danger-border:   #fca5a5;
+  --color-danger-text:     #991b1b;
+  --color-danger-icon:     #dc2626;
+
+  --color-safe-bg:         #f0fdf4;
+  --color-safe-border:     #86efac;
+  --color-safe-text:       #14532d;
+  --color-safe-icon:       #16a34a;
+
+  /* Neutral surface palette */
+  --color-surface-page:    #f1f5f9;   /* page background  */
+  --color-surface-card:    #ffffff;   /* card background  */
+  --color-surface-subtle:  #f8fafc;   /* table row stripe */
+  --color-border:          #e2e8f0;
+
+  /* Typography */
+  --color-text-primary:    #0f172a;
+  --color-text-secondary:  #475569;
+  --color-text-muted:      #94a3b8;
+  --font-base:             'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+
+  /* Radii & shadows */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / .07), 0 1px 2px -1px rgb(0 0 0 / .07);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / .07), 0 2px 4px -2px rgb(0 0 0 / .07);
+}
+
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: 0.9375rem;          /* 15 px — comfortable reading size */
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+  min-height: 100vh;
+}
+
+/* ── Page wrapper — centres and constrains the max width ───────────────────── */
+.page-wrapper {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header | main | footer */
+  min-height: 100vh;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+/* ── Site header ───────────────────────────────────────────────────────────── */
+.site-header {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Simulated logo badge — coloured square acting as a brand mark */
+.logo-badge {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-accent) 100%);
+}
+
+.header-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+}
+
+/* ── Main content area ─────────────────────────────────────────────────────── */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+}
+
+/* ── Control panel ─────────────────────────────────────────────────────────── */
+.control-panel {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.control-panel__inner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+/* Input group: label + text input stacked vertically */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 220px;
+}
+
+.input-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.text-input {
+  height: 44px;
+  padding-inline: var(--space-md);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--color-brand-accent);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / .15);
+}
+
+.input-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Primary action button */
+.btn-primary {
+  height: 44px;
+  padding-inline: var(--space-xl);
+  background: var(--color-brand-primary);
+  color: #fff;
+  font-family: var(--font-base);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.btn-primary:hover {
+  background: var(--color-brand-accent);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Status banner ─────────────────────────────────────────────────────────── */
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  border-width: 1.5px;
+  border-style: solid;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+/* Hidden state — takes up no space before the first audit */
+.status-banner--hidden {
+  display: none;
+}
+
+/* ANOMALY DETECTED — high-contrast red */
+.alert-danger {
+  background-color: var(--color-danger-bg);
+  border-color:     var(--color-danger-border);
+  color:            var(--color-danger-text);
+}
+
+/* CLEAN — reassuring green */
+.alert-safe {
+  background-color: var(--color-safe-bg);
+  border-color:     var(--color-safe-border);
+  color:            var(--color-safe-text);
+}
+
+.status-banner__icon {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.status-banner__label {
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+}
+
+.status-banner__mae {
+  margin-left: auto;          /* pushes MAE metric to the far right */
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* ── Chart card ────────────────────────────────────────────────────────────── */
+.chart-card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  position: relative;         /* needed for the overlay positioning */
+}
+
+.chart-card__header {
+  margin-bottom: var(--space-lg);
+}
+
+.chart-card__title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.chart-card__description {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+  line-height: 1.5;
+}
+
+/* Overlay shown while waiting for the first audit */
+.chart-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / .85);
+  border-radius: var(--radius-md);
+  z-index: 1;
+}
+
+/* Hidden once the chart has data */
+.chart-overlay--hidden {
+  display: none;
+}
+
+.chart-overlay__message {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.chart-canvas-wrapper {
+  /* Fixed height so Chart.js has a stable container to render into */
+  height: 340px;
+  position: relative;
+}
+
+/* ── Reference table card ──────────────────────────────────────────────────── */
+.reference-card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.reference-card__title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.reference-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.reference-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.reference-table td {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Zebra striping for readability */
+.reference-table tbody tr:nth-child(even) td {
+  background-color: var(--color-surface-subtle);
+}
+
+.reference-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Site footer ───────────────────────────────────────────────────────────── */
+.site-footer {
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Loading spinner (used on the button while awaiting API) ───────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgb(255 255 255 / .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: var(--space-xs);
+}

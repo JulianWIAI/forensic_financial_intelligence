@@ -1,0 +1,78 @@
+#!/bin/sh
+# ============================================================
+#  mvnw  —  Maven Wrapper for macOS / Linux
+#
+#  First run: downloads Apache Maven 3.9.9 to
+#             $HOME/.m2/wrapper/dists/
+#  Subsequent runs: uses the cached download.
+#
+#  JAVA_HOME resolution order:
+#    1. JAVA_HOME already set in the environment
+#    2. Output of  /usr/libexec/java_home -v 17+  (macOS)
+#    3. Anything found at /usr/lib/jvm/  (Linux)
+# ============================================================
+
+MAVEN_VERSION="3.9.9"
+MAVEN_DIST_NAME="apache-maven-${MAVEN_VERSION}"
+MAVEN_CACHE="${HOME}/.m2/wrapper/dists/${MAVEN_DIST_NAME}"
+MAVEN_HOME="${MAVEN_CACHE}/${MAVEN_DIST_NAME}"
+MAVEN_EXE="${MAVEN_HOME}/bin/mvn"
+
+# ── 1. Resolve JAVA_HOME ─────────────────────────────────────────────────────
+
+if [ -z "${JAVA_HOME}" ]; then
+    # macOS: use java_home helper to find a JDK 17+
+    if [ "$(uname)" = "Darwin" ] && [ -x "/usr/libexec/java_home" ]; then
+        JAVA_HOME=$(/usr/libexec/java_home -v 17+ 2>/dev/null)
+    fi
+
+    # Linux: look for a JDK under the standard system path
+    if [ -z "${JAVA_HOME}" ]; then
+        for dir in /usr/lib/jvm/java-21* /usr/lib/jvm/java-17* /usr/lib/jvm/temurin-21*; do
+            if [ -x "${dir}/bin/javac" ]; then
+                JAVA_HOME="${dir}"
+                break
+            fi
+        done
+    fi
+
+    if [ -z "${JAVA_HOME}" ]; then
+        echo "[mvnw] WARNING: JAVA_HOME is not set and no JDK 17+ was found automatically."
+        echo "[mvnw] Spring Boot 3 requires Java 17 or newer."
+        echo "[mvnw] Set JAVA_HOME to a JDK 17+ installation and re-run."
+        exit 1
+    fi
+
+    echo "[mvnw] JAVA_HOME not set — using: ${JAVA_HOME}"
+fi
+
+# ── 2. Download Maven if not cached ──────────────────────────────────────────
+
+if [ ! -f "${MAVEN_EXE}" ]; then
+    echo "[mvnw] Maven ${MAVEN_VERSION} not found in cache. Downloading..."
+    mkdir -p "${MAVEN_CACHE}"
+
+    MAVEN_ZIP="${MAVEN_CACHE}/${MAVEN_DIST_NAME}-bin.zip"
+    MAVEN_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/${MAVEN_DIST_NAME}-bin.zip"
+
+    echo "[mvnw] Downloading from ${MAVEN_URL}"
+
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "${MAVEN_URL}" -o "${MAVEN_ZIP}"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -q "${MAVEN_URL}" -O "${MAVEN_ZIP}"
+    else
+        echo "[mvnw] ERROR: Neither curl nor wget is available. Install one and retry."
+        exit 1
+    fi
+
+    echo "[mvnw] Extracting Maven..."
+    unzip -q "${MAVEN_ZIP}" -d "${MAVEN_CACHE}"
+    rm -f "${MAVEN_ZIP}"
+    chmod +x "${MAVEN_EXE}"
+    echo "[mvnw] Maven ${MAVEN_VERSION} ready at ${MAVEN_HOME}"
+fi
+
+# ── 3. Run Maven ─────────────────────────────────────────────────────────────
+
+exec "${MAVEN_EXE}" "$@"

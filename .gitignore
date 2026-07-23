@@ -1,0 +1,19 @@
+# Maven build output
+backend/target/
+
+# Python virtual environment
+ai_service/.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

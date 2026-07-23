@@ -1,0 +1,13 @@
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+
+# ── Data validation / serialisation (Pydantic v2 is bundled with FastAPI 0.115) ─
+pydantic>=2.8.2
+
+# ── ML & data processing ──────────────────────────────────────────────────────
+# Minimum versions are pinned here; upper bounds are intentionally omitted so pip
+# can resolve pre-built wheels for Python 3.14 without attempting a source build.
+scikit-learn>=1.6.1
+pandas>=2.2.2
+numpy>=1.26.4
