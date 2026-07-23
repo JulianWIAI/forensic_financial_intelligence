@@ -69,8 +69,8 @@ The project is designed to be fully cross-platform (Windows / macOS / Linux) and
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/JulianWIAI/forensic-financial-intelligence.git
-cd forensic-financial-intelligence
+git clone https://github.com/JulianWIAI/forensic_financial_intelligence.git
+cd forensic_financial_intelligence
 ```
 
 2. Set up the Python virtual environment (first run only):
